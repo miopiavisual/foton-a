@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';connect-src 'self';img-src 'self' blob: data:;media-src 'self' blob:;worker-src 'self' blob:;style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none';form-action 'none'">
+<title>Fotonça: diagnóstico</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>
+:root{--mata:#0f3b2e;--hibisco:#a8134b;--manga:#f2a900;--papel:#fff8e7;--tinta:#1d1410}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "Noto Serif",Georgia,serif}
+header{background:var(--mata);color:var(--papel);padding:24px 16px;border-bottom:8px double var(--manga);text-align:center}
+h1{font-size:1.7rem;font-style:italic;margin:0}h2{font-size:1.15rem;color:var(--mata)}
+main{max-width:640px;margin:auto;padding:12px}
+details,.box{border:3px double var(--mata);margin:12px 0;padding:10px 12px;background:#fffdf6}
+summary{font-weight:700;cursor:pointer;min-height:32px}summary span{float:right;font-weight:400;font-size:.85rem;color:var(--hibisco)}
+button,select,input,textarea{font:inherit;min-height:46px;margin:4px 4px 4px 0;border:2px solid var(--mata);border-radius:3px;background:#fff;color:var(--tinta);padding:6px 12px;max-width:100%;box-sizing:border-box}
+button{background:var(--mata);color:var(--papel)}button:disabled{opacity:.4}button.alt{background:#fff;color:var(--mata)}button.on{background:var(--hibisco);border-color:var(--hibisco);color:#fff}
+textarea,input[type=text]{width:100%}video,canvas,img{max-width:100%;background:#000}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem;max-height:220px;overflow:auto;background:#f3ead2;padding:8px}
+[hidden]{display:none}.aviso{border-color:var(--hibisco)}
+</style></head><body>
+<header><h1>Fotonça</h1><div>Diagnóstico do aparelho, Etapa 0</div></header>
+<main>
+<div class="box aviso" id="erro" role="alert" hidden></div><div class="box" id="atualizar" hidden></div>
+<div class="box aviso"><b>Proteja suas fotos e vídeos.</b> Limpar os dados do site no Chrome, ou mudar o endereço da página, apaga os arquivos guardados aqui. Desinstalar o app ou o Chrome também pode apagar. Salve cópias fora do app e, de preferência, também em outro aparelho ou nuvem. Use cenas sem pessoas nem documentos.<div id="risco"></div></div>
+<div class="box" id="porta"></div>
+<div id="testes"></div>
+<div class="box"><h2>Arquivos guardados</h2><div id="arquivos"></div></div>
+<div class="box"><h2>Relatório</h2><p>Inclui suas observações. Revise antes de compartilhar. Nada é enviado sem o seu toque.</p><button id="exportar">Exportar relatório</button><button id="enviar" class="alt">Compartilhar relatório</button></div>
+</main><script src="app.js"></script></body></html>
