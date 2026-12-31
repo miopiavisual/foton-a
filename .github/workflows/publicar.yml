@@ -1,0 +1,44 @@
+name: Publicar Fotonca
+
+# Só roda quando você tocar em "Run workflow". Não altera nenhum arquivo do repositório.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Montar o site (diagnostico na raiz e em /diagnostico)
+        run: |
+          set -euo pipefail
+          echo "f96698b66a10b5846c57e8c35bc34024b791259d35fa22b172ee1ea2a19296cd  mediabunny.min.mjs" | sha256sum -c
+          mkdir -p site/diagnostico
+          for f in index.html app.js sw.js manifest.webmanifest icon-192.png icon-512.png mediabunny.min.mjs LICENSE-mediabunny.txt; do
+            test -s "$f" || { echo "Arquivo ausente: $f"; exit 1; }
+            cp "$f" site/
+            cp "$f" site/diagnostico/
+          done
+          sha256sum site/* site/diagnostico/* 2>/dev/null || true
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: publicacao
+        uses: actions/deploy-pages@v5
