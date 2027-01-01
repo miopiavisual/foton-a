@@ -1,0 +1,46 @@
+name: Publicar Fotonca App
+
+# Publica o app na raiz e o diagnostico em /diagnostico. So roda com "Run workflow".
+# O publicar.yml continua no repositorio e serve para voltar ao diagnostico na raiz.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Montar o site
+        run: |
+          set -euo pipefail
+          test -s fotonca-app.zip || { echo "Falta o arquivo fotonca-app.zip"; exit 1; }
+          unzip -q fotonca-app.zip 'site/*' -d pacote
+          test -s pacote/site/index.html && test -s pacote/site/app.js && test -s pacote/site/sw.js
+          echo "f96698b66a10b5846c57e8c35bc34024b791259d35fa22b172ee1ea2a19296cd  mediabunny.min.mjs" | sha256sum -c
+          mkdir -p pacote/site/diagnostico
+          for f in index.html app.js sw.js manifest.webmanifest icon-192.png icon-512.png mediabunny.min.mjs LICENSE-mediabunny.txt; do
+            test -s "$f" || { echo "Arquivo do diagnostico ausente: $f"; exit 1; }
+            cp "$f" pacote/site/diagnostico/
+          done
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: pacote/site
+
+      - id: publicacao
+        uses: actions/deploy-pages@v5
